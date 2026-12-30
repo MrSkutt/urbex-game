@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/korean_fire_extinguisher_01/korean_fire_extinguisher_01.gltf" id="1"]
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.280, 0.659, 0.367)
+
+[node name="korean_fire_extinguisher_01" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000, 0.000, -0.060)
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.330, 0)
+shape = SubResource("shape")

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/old_drill_press/old_drill_press.gltf" id="1"]
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.527, 1.050, 0.610)
+
+[node name="old_drill_press" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095, -0.000, 0.123)
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
+shape = SubResource("shape")

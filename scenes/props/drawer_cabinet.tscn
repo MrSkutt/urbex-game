@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/drawer_cabinet/drawer_cabinet.gltf" id="1"]
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(1.141, 1.881, 0.488)
+
+[node name="drawer_cabinet" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, -0.000, 0.004)
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.941, 0)
+shape = SubResource("shape")

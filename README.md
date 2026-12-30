@@ -3,6 +3,7 @@
 Ett lugnt utforskarspel i förstaperson: inga monster, ingen stress – bara övergivna platser, en ficklampa och det du hittar. Byggt i [Godot 4](https://godotengine.org) (gratis, öppen källkod).
 
 ![Korridoren med strömmen påslagen](docs/korridor.png)
+![Maskinhallen](docs/maskinhall.png)
 
 ## Kom igång
 
@@ -32,7 +33,9 @@ En liten bunker: korridor, logement, förråd, expedition och en maskinhall. Anl
 - `scenes/main.tscn` – bunkern. Väggar och inredning är CSG-lådor som går att flytta och skala direkt i editorn.
 - `scenes/player.tscn`, `door.tscn`, `lamp.tscn`, `hud.tscn` – återanvändbara delar.
 - `scripts/` – GDScript. Allt som går att interagera med har metoderna `interact(player)` och `get_prompt()`.
-- `materials/` – procedurella material (brus-baserade, inga bildfiler).
+- `materials/` – material för väggar, golv och metall, byggda på fototexturer.
+- `assets/models/`, `assets/textures/` – 3D-modeller och texturer från Poly Haven.
+- `scenes/props/` – färdiga rekvisita-scener (modell + kollision) som går att dra rakt in i en nivå.
 - `audio/` – syntetiserade ljud, fria att använda.
 
 ## Bygga vidare
@@ -40,4 +43,9 @@ En liten bunker: korridor, logement, förråd, expedition och en maskinhall. Anl
 - **Ny dörr:** dra in `scenes/door.tscn` i scenen. Dörrens origo är gångjärnet; `open_angle` styr åt vilket håll den öppnas.
 - **Ny lampa:** dra in `scenes/lamp.tscn`. Den tänds automatiskt när generatorn startas. Kryssa i `flicker` för ett trasigt lysrör.
 - **Ny anteckning:** kopiera noden `Level/Props/Note` och ändra `title` och `text` i inspektorn.
+- **Ny rekvisita:** dra in en scen från `scenes/props/`, t.ex. `barrel_01.tscn`. Origo ligger i botten av modellen.
 - **Utseende:** dimma, omgivningsljus och efterbehandling ställs in på noden `WorldEnvironment`.
+
+## Tillgångar
+
+Modeller och texturer kommer från [Poly Haven](https://polyhaven.com) och är licensierade under CC0 (fria att använda, även kommersiellt). Ljuden är syntetiserade för projektet.

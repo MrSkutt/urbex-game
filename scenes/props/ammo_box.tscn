@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/ammo_box/ammo_box.gltf" id="1"]
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.087, 0.181, 0.258)
+
+[node name="ammo_box" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000, 0.021, -0.000)
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.090, 0)
+shape = SubResource("shape")
