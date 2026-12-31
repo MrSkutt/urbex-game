@@ -7,7 +7,7 @@ Ett lugnt utforskarspel i förstaperson: inga monster, ingen stress – bara öv
 
 ## Kom igång
 
-1. Ladda ner **Godot 4.6** eller nyare (standardversionen, inte .NET) från godotengine.org.
+1. Ladda ner **Godot 4.8** eller nyare (standardversionen, inte .NET) från godotengine.org.
 2. Hämta det här repot (grön knapp **Code → Download ZIP**, eller `git clone`).
 3. Starta Godot, välj **Import**, peka på `project.godot` och öppna projektet.
 4. Tryck **F5** (på Mac: **⌘B**) för att spela.
@@ -22,6 +22,7 @@ Ett lugnt utforskarspel i förstaperson: inga monster, ingen stress – bara öv
 | Mellanslag | Hoppa |
 | F | Ficklampa av/på |
 | E | Använd (dörrar, brytare, läsa) |
+| F11 | Helskärm av/på |
 | Esc | Släpp muspekaren (klicka för att fånga den igen) |
 
 ## Prototypen

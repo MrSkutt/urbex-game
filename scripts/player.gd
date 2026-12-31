@@ -39,6 +39,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif event.is_action_pressed("pause"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event.is_action_pressed("fullscreen"):
+		var window := get_window()
+		window.mode = (Window.MODE_WINDOWED if window.mode == Window.MODE_FULLSCREEN
+				else Window.MODE_FULLSCREEN)
 	elif event.is_action_pressed("flashlight"):
 		flashlight.visible = not flashlight.visible
 		click.play()
