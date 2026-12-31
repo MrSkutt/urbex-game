@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/binoculars/binoculars.gltf" id="1"]
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.167, 0.068, 0.284)
+
+[node name="binoculars" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007, 0.053, 0.087)
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.034, 0)
+shape = SubResource("shape")

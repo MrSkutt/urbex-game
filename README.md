@@ -25,9 +25,17 @@ Ett lugnt utforskarspel i förstaperson: inga monster, ingen stress – bara öv
 | F11 | Helskärm av/på |
 | Esc | Släpp muspekaren (klicka för att fånga den igen) |
 
-## Prototypen
+## Anläggning 14
 
-En liten bunker: korridor, logement, förråd, expedition och en maskinhall. Anläggningen är strömlös när du kommer – hittar du huvudbrytaren går lamporna igång.
+En svensk militär bergrumsanläggning från 60-talet, lagd i malpåse 1971. Två plan:
+
+- **Övre plan:** förläggning, förråd, expedition och maskinhall.
+- **Nedre plan:** ledningscentral, skyddsfilter och arkiv.
+
+Planen binds ihop av en rak betongtrappa och en spiraltrappa i stål. Anläggningen är strömlös när du kommer – hittar du huvudbrytaren går lamporna igång.
+
+![Spiraltrappan](docs/spiraltrappa.png)
+![Ledningscentralen](docs/ledningscentral.png)
 
 ## Projektstruktur
 
@@ -41,9 +49,11 @@ En liten bunker: korridor, logement, förråd, expedition och en maskinhall. Anl
 
 ## Bygga vidare
 
+- **Ny trappa:** lägg till en `StaticBody3D` och sätt skriptet `scripts/stairs.gd` (rak) eller `scripts/spiral_stairs.gd` (spiral). Antal steg, höjd, radie m.m. ställs in i inspektorn och trappan byggs om direkt i editorn.
+- **Ny skylt:** kopiera en `Label3D` under `Level/Upper/Signs` och ändra texten.
 - **Ny dörr:** dra in `scenes/door.tscn` i scenen. Dörrens origo är gångjärnet; `open_angle` styr åt vilket håll den öppnas.
 - **Ny lampa:** dra in `scenes/lamp.tscn`. Den tänds automatiskt när generatorn startas. Kryssa i `flicker` för ett trasigt lysrör.
-- **Ny anteckning:** kopiera noden `Level/Props/Note` och ändra `title` och `text` i inspektorn.
+- **Ny anteckning:** kopiera noden `Level/Upper/Props/Note` och ändra `title` och `text` i inspektorn.
 - **Ny rekvisita:** dra in en scen från `scenes/props/`, t.ex. `barrel_01.tscn`. Origo ligger i botten av modellen.
 - **Utseende:** dimma, omgivningsljus och efterbehandling ställs in på noden `WorldEnvironment`.
 

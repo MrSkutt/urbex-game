@@ -8,6 +8,9 @@ extends CharacterBody3D
 @export var step_length := 1.7  ## Meter mellan varje fotsteg.
 @export var footstep_sounds: Array[AudioStream] = []
 @export var flashlight_lag := 14.0  ## Högre = ficklampan följer blicken snabbare.
+## Ficklampans läge relativt kameran (hålls i höger hand). Får inte vara noll:
+## en spotlight exakt i kamerans position renderas fel i Forward+.
+@export var flashlight_offset := Vector3(0.22, -0.2, 0.05)
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _step_distance := 0.0
@@ -25,7 +28,7 @@ var _hud: Node = null
 
 func _ready() -> void:
 	interact_ray.add_exception(self)
-	flashlight.global_transform = camera.global_transform
+	flashlight.global_transform = _flashlight_target()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_hud = get_tree().get_first_node_in_group("hud")
 
@@ -74,8 +77,12 @@ func _process(delta: float) -> void:
 	# Ficklampan släpar lite efter blicken, vilket ger en mer handhållen känsla.
 	var t := clampf(flashlight_lag * delta, 0.0, 1.0)
 	flashlight.global_transform = flashlight.global_transform.interpolate_with(
-			camera.global_transform, t)
+			_flashlight_target(), t).orthonormalized()
 	_update_interaction()
+
+
+func _flashlight_target() -> Transform3D:
+	return camera.global_transform * Transform3D(Basis.IDENTITY, flashlight_offset)
 
 
 func _update_footsteps(delta: float) -> void:

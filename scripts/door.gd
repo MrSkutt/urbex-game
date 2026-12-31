@@ -1,8 +1,9 @@
-extends Node3D
+extends AnimatableBody3D
 ## En dörr som svänger kring sin egen origo (gångjärnet). Titta på den och tryck E.
+## Skriptet måste sitta på själva kroppen: flyttas den via en förälder följer kollisionen inte med.
 
 @export var open_angle := 100.0  ## Grader. Negativt värde = öppnas åt andra hållet.
-@export var duration := 1.6
+@export var duration := 2.4
 @export var open_sound: AudioStream
 
 var is_open := false
@@ -30,5 +31,5 @@ func interact(_player: Node) -> void:
 	_tween.tween_property(self, "rotation:y", target, duration)
 	if open_sound:
 		audio.stream = open_sound
-		audio.pitch_scale = randf_range(0.85, 1.1)
+		audio.pitch_scale = randf_range(0.9, 1.05)
 		audio.play()

@@ -13,6 +13,7 @@ height = 1.75
 
 [node name="Player" type="CharacterBody3D" groups=["player"]]
 script = ExtResource("1")
+floor_snap_length = 0.4
 footstep_sounds = Array[AudioStream]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5")])
 
 [node name="Collision" type="CollisionShape3D" parent="."]
